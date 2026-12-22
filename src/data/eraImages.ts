@@ -10,7 +10,7 @@ export interface EraImage {
 
 export const eraImages: Record<string, EraImage> = {
   blade: {
-    src: '/images/eras/blade.webp',
+    src: 'images/eras/blade.webp',
     tag: '冷兵器时代 · 实物遗迹',
     caption: '秦始皇陵兵马俑一号坑（实拍）',
     alt: '秦始皇陵兵马俑一号坑实拍：成排陶俑与陶马排列在遗址坑中',
@@ -19,7 +19,7 @@ export const eraImages: Record<string, EraImage> = {
     sourceUrl: 'http://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4986797717127295970',
   },
   powder: {
-    src: '/images/eras/powder.webp',
+    src: 'images/eras/powder.webp',
     tag: '火药时代 · 实物陈列',
     caption: '明代红夷大炮（博物馆陈列实拍）',
     alt: '博物馆中陈列的明代红夷大炮实物，大型青铜炮身架在炮车上',
@@ -28,7 +28,7 @@ export const eraImages: Record<string, EraImage> = {
     sourceUrl: 'http://baike.baidu.com/item/%E7%BA%A2%E8%A1%A3%E5%B0%86%E5%86%9B%E7%82%AE/23111010',
   },
   machine: {
-    src: '/images/eras/machine.webp',
+    src: 'images/eras/machine.webp',
     tag: '机械化战争 · 历史照片',
     caption: '1943 年，斯大林格勒前线推进的 T-34 坦克',
     alt: '1943 年黑白历史照片：一辆 T-34 坦克在积雪与硝烟中推进',
@@ -37,7 +37,7 @@ export const eraImages: Record<string, EraImage> = {
     sourceUrl: 'https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4982926748858720475',
   },
   info: {
-    src: '/images/eras/info.webp',
+    src: 'images/eras/info.webp',
     tag: '信息化战争 · 装备实拍',
     caption: '空警-500 预警机飞行资料图',
     alt: '空警-500 预警机在海上空域飞行，机背装有圆盘形雷达罩',
@@ -46,7 +46,7 @@ export const eraImages: Record<string, EraImage> = {
     sourceUrl: 'http://news.sohu.com/a/1047950024_121200584',
   },
   smart: {
-    src: '/images/eras/smart.webp',
+    src: 'images/eras/smart.webp',
     tag: '智能化战争 · 无人系统实拍',
     caption: '常州公安警用四足机器人（实拍资料图）',
     alt: '一台背部搭载传感器与设备的四足机器人在道路上行走，机身印有“常州公安”字样',

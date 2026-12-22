@@ -423,7 +423,7 @@ export const weapons: Weapon[] = [
     en: 'MAIN BATTLE TANK',
     role: '陆战突击的核心平台',
     photo: {
-      src: '/images/weapons/tank.webp',
+      src: 'images/weapons/tank.webp',
       alt: '一辆 M1 艾布拉姆斯主战坦克在野外开火，炮口喷出巨大的火焰与烟尘',
       caption: 'M1“艾布拉姆斯”主战坦克实弹射击，炮口焰与冲击波瞬间。',
       credit: 'Art Guzman / Pexels',
@@ -469,7 +469,7 @@ export const weapons: Weapon[] = [
     en: 'LONG-RANGE MLRS',
     role: '战役纵深的火力铁拳',
     photo: {
-      src: '/images/weapons/mlrs.webp',
+      src: 'images/weapons/mlrs.webp',
       alt: '两名士兵在黄昏时分向多管火箭炮发射车装填火箭弹',
       caption: '士兵为多管火箭炮装填火箭弹（资料图，非特定型号）。',
       credit: 'Art Guzman / Pexels',
@@ -514,7 +514,7 @@ export const weapons: Weapon[] = [
     en: 'AIRCRAFT CARRIER',
     role: '浮动的海上机场与力量投送中枢',
     photo: {
-      src: '/images/weapons/carrier.webp',
+      src: 'images/weapons/carrier.webp',
       alt: '美国海军卡尔·文森号航空母舰停泊在圣迭戈港，旁边有渡轮经过',
       caption: '尼米兹级“卡尔·文森”号航母停泊在圣迭戈港（资料图）。',
       credit: 'Jonatan Gomez / Pexels',
@@ -559,7 +559,7 @@ export const weapons: Weapon[] = [
     en: 'NUCLEAR ATTACK SUBMARINE',
     role: '水下猎手与隐蔽打击平台',
     photo: {
-      src: '/images/weapons/submarine.webp',
+      src: 'images/weapons/submarine.webp',
       alt: '航拍视角下，一艘土耳其海军潜艇在碧绿海面上航行，留下白色航迹',
       caption: '土耳其海军潜艇在水面航行（平台示意，非核潜艇型号）。',
       credit: 'Enes Erdemli / Pexels',
@@ -605,7 +605,7 @@ export const weapons: Weapon[] = [
     en: 'STEALTH FIGHTER',
     role: '夺取制空权的先手',
     photo: {
-      src: '/images/weapons/fighter.webp',
+      src: 'images/weapons/fighter.webp',
       alt: '一架 F-35 闪电 II 隐身战斗机在云层上空开启加力飞行，机尾喷出橙色尾焰',
       caption: 'F-35“闪电 II”隐身战斗机开启加力飞行（资料图）。',
       credit: 'Peter Xie / Pexels',
@@ -651,7 +651,7 @@ export const weapons: Weapon[] = [
     en: 'STRATEGIC BOMBER',
     role: '三位一体核力量与远程常规打击',
     photo: {
-      src: '/images/weapons/bomber.webp',
+      src: 'images/weapons/bomber.webp',
       alt: '一架 B-2 幽灵隐身战略轰炸机在湛蓝天空中飞行，飞翼布局清晰可见',
       caption: 'B-2“幽灵”隐身战略轰炸机飞行（资料图）。',
       credit: 'Phyllis Lilienthal / Pexels',
@@ -697,7 +697,7 @@ export const weapons: Weapon[] = [
     en: 'UNMANNED COMBAT AERIAL VEHICLE',
     role: '有人-无人编组中的可消耗战友',
     photo: {
-      src: '/images/weapons/ucav.webp',
+      src: 'images/weapons/ucav.webp',
       alt: '土耳其伊斯坦布尔一处停机坪上停放着多架军用无人机，包括察打一体无人机和一架深色喷气式无人战机，一名地勤人员从旁经过',
       caption: '土耳其伊斯坦布尔停机坪上的军用无人机；无人作战飞机与“忠诚僚机”仍在快速演进。',
       credit: 'Osman Özavcı / Pexels',
@@ -743,7 +743,7 @@ export const weapons: Weapon[] = [
     en: 'LOITERING MUNITION & FPV DRONE',
     role: '廉价精确打击的“民主化”',
     photo: {
-      src: '/images/weapons/fpv.webp',
+      src: 'images/weapons/fpv.webp',
       alt: '一架带运动相机的 FPV 竞速无人机特写，螺旋桨与机架清晰可见',
       caption: '带运动相机的 FPV 穿越机（民用/竞速构型示意；战场 FPV 往往加装战斗部）。',
       credit: 'Thanh Thiện Tô / Pexels',
@@ -789,7 +789,7 @@ export const weapons: Weapon[] = [
     en: 'HYPERSONIC MISSILE',
     role: '压缩预警时间的“破门锤”',
     photo: {
-      src: '/images/weapons/hypersonic.webp',
+      src: 'images/weapons/hypersonic.webp',
       alt: '日落时分，一架 NASA B-52 轰炸机机翼下挂载着 X-43A 高超声速技术验证机',
       caption: 'NASA B-52B 挂载 X-43A 高超声速验证机（2004）；X-43A 为超燃冲压技术验证机，并非实战导弹。',
       credit: 'NASA / Dryden Flight Research Center',
@@ -835,7 +835,7 @@ export const weapons: Weapon[] = [
     en: 'INTEGRATED AIR & MISSILE DEFENSE',
     role: '分层拦截的盾牌',
     photo: {
-      src: '/images/weapons/air-defense.webp',
+      src: 'images/weapons/air-defense.webp',
       alt: '一辆俄制铠甲-S1 弹炮合一防空系统在户外展示，装有双管高炮、防空导弹与雷达',
       caption: '俄制 96K6“铠甲-S1”弹炮合一防空系统（展示照）；现代防空反导是由远中近程系统构成的分层体系。',
       credit: 'Mikhail Kramor / Pexels',
@@ -881,7 +881,7 @@ export const weapons: Weapon[] = [
     en: 'MILITARY RECONNAISSANCE SATELLITE',
     role: '悬在头顶的传感器网络',
     photo: {
-      src: '/images/weapons/satellite.webp',
+      src: 'images/weapons/satellite.webp',
       alt: '从航天飞机上拍摄的 TDRS-F 中继卫星，金色天线与太阳能板位于地球弧线之上',
       caption: 'NASA TDRS-F 中继卫星在轨（STS-54，1993）；侦察、预警与通信卫星共同构成天基信息网络。',
       credit: 'NASA / STS-54 乘组',
@@ -927,7 +927,7 @@ export const weapons: Weapon[] = [
     en: 'ELECTRONIC WARFARE AIRCRAFT',
     role: '让对手的雷达变成雪花屏',
     photo: {
-      src: '/images/weapons/ew.webp',
+      src: 'images/weapons/ew.webp',
       alt: '一架美国海军 EA-18G 咆哮者电子战飞机在晴空中飞行，机翼下挂有电子战吊舱',
       caption: '美国海军 EA-18G“咆哮者”电子战飞机飞行（资料图）。',
       credit: 'Pexels（摄影师信息未详）',

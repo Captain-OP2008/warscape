@@ -24,7 +24,7 @@ export const archivePhotos: ArchivePhoto[] = [
     year: '2021',
     credit: 'Art Guzman / Pexels',
     license: 'Pexels License',
-    src: '/images/archive/tank-fire.webp',
+    src: 'images/archive/tank-fire.webp',
     alt: '一辆主战坦克在野外开火，炮口喷出巨大的火焰与烟尘',
     short: '钢铁的暴力，被压缩进零点几秒。',
     body: [
@@ -42,7 +42,7 @@ export const archivePhotos: ArchivePhoto[] = [
     year: '2026',
     credit: 'Soly Moses / Pexels',
     license: 'Pexels License',
-    src: '/images/archive/carrier-sunset.webp',
+    src: 'images/archive/carrier-sunset.webp',
     alt: '日落时分停泊在圣迭戈湾的航空母舰，甲板与舰岛被夕阳染成金色',
     short: '一艘航母停泊在圣迭戈湾，日落把甲板染成金色。',
     body: [
@@ -60,7 +60,7 @@ export const archivePhotos: ArchivePhoto[] = [
     year: '2026',
     credit: 'Magda Ehlers / Pexels',
     license: 'Pexels License',
-    src: '/images/archive/pilot-cockpit.webp',
+    src: 'images/archive/pilot-cockpit.webp',
     alt: '一名飞行员坐在战斗机座舱内，手中拿着飞行头盔，侧脸望向座舱仪表',
     short: '飞行员手持头盔，准备进入战斗机的驾驶舱。',
     body: [
@@ -78,7 +78,7 @@ export const archivePhotos: ArchivePhoto[] = [
     year: '2021',
     credit: 'Vinay Verma / Pexels',
     license: 'Pexels License',
-    src: '/images/archive/soldiers-light.webp',
+    src: 'images/archive/soldiers-light.webp',
     alt: '全副武装的士兵剪影站在强烈的金色光束中，画面左侧是钨丝灯般的暖色窗格',
     short: '士兵的剪影被金色光束切开黑暗。',
     body: [
@@ -96,7 +96,7 @@ export const archivePhotos: ArchivePhoto[] = [
     year: '2023',
     credit: 'Osman Özavcı / Pexels',
     license: 'Pexels License',
-    src: '/images/archive/drones-tarmac.webp',
+    src: 'images/archive/drones-tarmac.webp',
     alt: '土耳其伊斯坦布尔的一处机场停机坪上停放着多架军用无人机，一名地勤人员从旁走过',
     short: '伊斯坦布尔停机坪上的军用无人机与地勤人员。',
     body: [
@@ -114,7 +114,7 @@ export const archivePhotos: ArchivePhoto[] = [
     year: '1972',
     credit: 'NASA / Apollo 17 宇航员',
     license: 'Public Domain（公共领域）',
-    src: '/images/archive/blue-marble.webp',
+    src: 'images/archive/blue-marble.webp',
     alt: '阿波罗 17 号拍摄的“蓝色弹珠”地球全景，非洲大陆与海洋、云层清晰可见',
     short: '阿波罗 17 号拍摄的“蓝色弹珠”，人类共同的家园。',
     body: [

@@ -614,5 +614,5 @@ const rawCommanders: Commander[] = [
 export const commanders: CommanderEntry[] = rawCommanders.map((c, i) => ({
   ...c,
   no: `C-${String(i + 1).padStart(2, '0')}`,
-  image: commanderImages[c.id] ?? { src: `/images/commanders/${c.id}.webp`, credit: '公开网络', sourceUrl: '' },
+  image: commanderImages[c.id] ?? { src: `images/commanders/${c.id}.webp`, credit: '公开网络', sourceUrl: '' },
 }));

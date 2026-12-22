@@ -637,5 +637,5 @@ const rawBattles: Battle[] = [
 export const battles: BattleEntry[] = rawBattles.map((b, i) => ({
   ...b,
   no: `B-${String(i + 1).padStart(2, '0')}`,
-  image: battleImages[b.id] ?? { src: `/images/battles/${b.id}.webp`, credit: '公开网络', sourceUrl: '' },
+  image: battleImages[b.id] ?? { src: `images/battles/${b.id}.webp`, credit: '公开网络', sourceUrl: '' },
 }));

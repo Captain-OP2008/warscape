@@ -50,7 +50,7 @@ const mergedBase: Equipment[] = baseRaw.map((e) => {
 const rawEquipment: Equipment[] = [...mergedBase, ...newEquipmentA, ...newEquipmentB, ...newEquipmentC];
 
 const fallbackImage: EquipmentImage = {
-  src: '/images/equipment/t34.webp',
+  src: 'images/equipment/t34.webp',
   credit: '公开资料',
   sourceUrl: '',
 };
