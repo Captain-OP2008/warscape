@@ -1,0 +1,411 @@
+/* ==================================================================
+   HERO · 首屏
+=================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding-top: var(--header-h);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 78% 76% at 72% 42%, #0e1510 0%, #090c09 46%, #070907 100%);
+}
+
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(237, 233, 220, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 233, 220, 0.045) 1px, transparent 1px);
+  background-size: 92px 92px;
+  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 62% 46%, #000 0%, transparent 76%);
+  mask-image: radial-gradient(ellipse 62% 68% at 62% 46%, #000 0%, transparent 76%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 160px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 9, 7, 0.75), transparent);
+  z-index: 2;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 3;
+  width: min(100% - 80px, var(--container));
+  margin-inline: auto;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 54px 0 46px;
+  min-height: calc(100vh - var(--header-h) - 156px);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 4;
+  max-width: 720px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 34px;
+}
+.eyebrow-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  background: var(--accent);
+  color: #0a0c09;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.73rem;
+  letter-spacing: 0.1em;
+  border-radius: 1px;
+}
+.eyebrow-text {
+  font-family: var(--mono);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+.eyebrow-line {
+  width: 64px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(3.1rem, 6.3vw, 6.6rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.title-line {
+  display: block;
+}
+.title-em {
+  color: var(--accent);
+  font-weight: 600;
+  position: relative;
+  white-space: nowrap;
+}
+.title-em::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 0.03em;
+  height: 0.05em;
+  background: linear-gradient(90deg, var(--accent), rgba(255, 91, 46, 0));
+  opacity: 0.6;
+}
+.title-dot {
+  color: var(--accent);
+}
+
+.hero-lede {
+  margin-top: 30px;
+  max-width: 590px;
+  font-size: 1.02rem;
+  line-height: 1.95;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.hero-actions {
+  margin-top: 38px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.hero-hint {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  color: var(--faint);
+  letter-spacing: 0.02em;
+}
+
+/* 入场动画 */
+.hero .anim {
+  opacity: 0;
+  transform: translateY(26px);
+}
+.app.is-ready .hero .anim {
+  animation: heroRise 1.05s var(--ease) both;
+}
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 地球仪 ---------- */
+.hero-globe {
+  position: absolute;
+  z-index: 1;
+  right: -4vw;
+  top: 48%;
+  transform: translateY(-50%);
+  width: 56vw;
+  height: min(80vh, 720px);
+  min-height: 540px;
+  pointer-events: none;
+}
+
+.globe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.globe-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 11%, #000 26%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 11%, #000 26%);
+}
+.globe-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.globe-hud {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+  line-height: 1.4;
+}
+.hud-tl {
+  top: 6%;
+  left: 21%;
+}
+.hud-tr {
+  top: 6%;
+  right: 4%;
+}
+.hud-bl {
+  bottom: 5%;
+  left: 23%;
+}
+.hud-br {
+  bottom: 5%;
+  right: 4%;
+}
+.hud-tl em {
+  font-style: normal;
+  color: var(--faint);
+}
+.hud-sep {
+  color: var(--accent);
+}
+.hud-cross {
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+.hud-coord {
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+.hud-dim {
+  color: var(--faint);
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgba(194, 226, 107, 0.55);
+  animation: livePulse 2.2s ease-out infinite;
+}
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(194, 226, 107, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(194, 226, 107, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(194, 226, 107, 0);
+  }
+}
+
+/* ---------- 数据条 ---------- */
+.hero-stats {
+  position: relative;
+  z-index: 4;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(7, 9, 7, 0.52);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.hero-stats-inner {
+  width: min(100% - 80px, var(--container));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: stretch;
+}
+.hero-stat {
+  padding: 22px 26px 20px 0;
+  border-right: 1px solid var(--line);
+  position: relative;
+}
+.hero-stat + .hero-stat {
+  padding-left: 26px;
+}
+.hero-stat::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 1px;
+  height: 0;
+  background: var(--accent);
+  transition: height 0.5s var(--ease);
+}
+.hero-stat:hover::before {
+  height: 100%;
+}
+.stat-value {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.stat-num {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.3vw, 2.35rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.stat-unit {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+.stat-label {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+.hero-scroll {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 28px;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.hero-scroll-line {
+  display: block;
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(180deg, transparent, var(--accent), transparent);
+  background-size: 100% 200%;
+  animation: scrollLine 2.2s linear infinite;
+}
+@keyframes scrollLine {
+  0% {
+    background-position: 0 -100%;
+  }
+  100% {
+    background-position: 0 100%;
+  }
+}
+
+/* ---------- 跑马灯 ---------- */
+.hero-ticker {
+  position: relative;
+  z-index: 4;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #060806;
+  border-bottom: 1px solid var(--line-soft);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerMove 44s linear infinite;
+}
+.hero-ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.ticker-item.is-en {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+.ticker-sep {
+  color: var(--accent);
+  font-size: 0.55rem;
+}
+@keyframes tickerMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
