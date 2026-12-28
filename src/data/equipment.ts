@@ -1,6 +1,6 @@
 import type { EquipCategory, EquipEra, Equipment } from './equipmentTypes';
 import { equipCategoryMeta, equipEraMeta } from './equipmentTypes';
-import { equipmentImages, type EquipmentImage } from './equipmentImages';
+import { equipmentImages, type EquipmentImage, type EquipmentImageKind } from './equipmentImages';
 import { equipmentNewImages } from './equipmentNewImages';
 import { variantImages, type VariantImage } from './equipmentVariantImages';
 import { infantryEquipment } from './equipmentInfantry';
@@ -83,4 +83,4 @@ export const equipmentStats = {
 };
 
 export { equipCategoryMeta, equipEraMeta };
-export type { EquipCategory, EquipEra, Equipment, EquipmentImage };
+export type { EquipCategory, EquipEra, Equipment, EquipmentImage, EquipmentImageKind };

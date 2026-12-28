@@ -1,7 +1,11 @@
+/** 主图性质：photo 实拍/历史照片（默认）；replica 复原/博物馆展品或重演实拍；art 历史画作/艺术复原；diagram 示意图 */
+export type EquipmentImageKind = 'photo' | 'replica' | 'art' | 'diagram';
+
 export interface EquipmentImage {
   src: string;
   credit: string;
   sourceUrl: string;
+  kind?: EquipmentImageKind;
 }
 
 export const equipmentImages: Record<string, EquipmentImage> = {
@@ -13,8 +17,8 @@ export const equipmentImages: Record<string, EquipmentImage> = {
   'ak47': { src: 'images/equipment/ak47.webp', credit: "搜狐", sourceUrl: "http://m.sohu.com/a/431530141_120883677" },
   'm16': { src: 'images/equipment/m16.webp', credit: "搜狐", sourceUrl: "http://www.sohu.com/a/734520058_121779281" },
   'rpg7': { src: 'images/equipment/rpg7.webp', credit: "百度百科", sourceUrl: "http://baike.baidu.com/item/%E4%BF%84%E7%BD%97%E6%96%AFRPG-7D1%E5%BC%8F40mm%E7%81%AB%E7%AE%AD%E7%AD%92/12576130" },
-  'trebuchet': { src: 'images/equipment/trebuchet.webp', credit: "知乎", sourceUrl: "" },
-  'mark1': { src: 'images/equipment/mark1.webp', credit: "百度资讯", sourceUrl: "https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4896039440234001793" },
+  'trebuchet': { src: 'images/equipment/trebuchet.webp', credit: "知乎（复原展品）", sourceUrl: "", kind: 'replica' },
+  'mark1': { src: 'images/equipment/mark1.webp', credit: "搜狐（复原画作）", sourceUrl: "http://www.sohu.com/a/757129885_121818740", kind: 'art' },
   'ft17': { src: 'images/equipment/ft17.webp', credit: "搜狐", sourceUrl: "http://mt.sohu.com/a/500939940_120900450" },
   't34': { src: 'images/equipment/t34.webp', credit: "百家号", sourceUrl: "http://baijiahao.baidu.com/s?id=1826258068915690165&wfr=spider&for=pc" },
   'sherman': { src: 'images/equipment/sherman.webp', credit: "百度资讯", sourceUrl: "http://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4386236700348481418" },
@@ -22,24 +26,24 @@ export const equipmentImages: Record<string, EquipmentImage> = {
   't55': { src: 'images/equipment/t55.webp', credit: "百度资讯", sourceUrl: "http://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4398517549518153521" },
   'abrams': { src: 'images/equipment/abrams.webp', credit: "百度资讯", sourceUrl: "https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4220631153799901533" },
   'leopard2': { src: 'images/equipment/leopard2.webp', credit: "百家号", sourceUrl: "http://baijiahao.baidu.com/s?id=1715930661969876233" },
-  'ztz99a': { src: 'images/equipment/ztz99a.webp', credit: "搜狐", sourceUrl: "http://www.sohu.com/a/1084400857_121629164" },
+  'ztz99a': { src: 'images/equipment/ztz99a.webp', credit: "搜狐", sourceUrl: "http://www.sohu.com/a/750894371_484352" },
   'katusha': { src: 'images/equipment/katusha.webp', credit: "百度资讯", sourceUrl: "https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_5426065471494775170" },
   'himars': { src: 'images/equipment/himars.webp', credit: "搜狐", sourceUrl: "http://www.sohu.com/a/1039159429_121199203" },
   'apache': { src: 'images/equipment/apache.webp', credit: "搜狐军事", sourceUrl: "http://mil.sohu.com/a/721883132_403246" },
-  'trireme': { src: 'images/equipment/trireme.webp', credit: "百度资讯", sourceUrl: "https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4116526588417288796" },
+  'trireme': { src: 'images/equipment/trireme.webp', credit: "百度资讯（复原船展品）", sourceUrl: "https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4116526588417288796", kind: 'replica' },
   'victory': { src: 'images/equipment/victory.webp', credit: "百度资讯", sourceUrl: "https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4519395066260480630" },
   'dreadnought': { src: 'images/equipment/dreadnought.webp', credit: "百度百科", sourceUrl: "http://baike.baidu.com/item/%E8%8B%B1%E5%9B%BD%E2%80%9C%E6%97%A0%E7%95%8F%E2%80%9D%E7%BA%A7%E6%88%98%E5%88%97%E8%88%B0/15238290" },
   'typevii': { src: 'images/equipment/typevii.webp', credit: "百度百科", sourceUrl: "http://baike.baidu.com/item/%E5%BE%B7%E5%9B%BDU%E5%9E%8B%E6%BD%9C%E8%89%87/4396682" },
-  'yamato': { src: 'images/equipment/yamato.webp', credit: "百家号", sourceUrl: "http://baijiahao.baidu.com/s?id=1874079922872875645&wfr=spider&for=pc" },
+  'yamato': { src: 'images/equipment/yamato.webp', credit: "百家号（历史资料照片）", sourceUrl: "http://baijiahao.baidu.com/s?id=1874079922872875645&wfr=spider&for=pc" },
   'nimitz': { src: 'images/equipment/nimitz.webp', credit: "百度资讯", sourceUrl: "http://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_5258158148843217105" },
   'burke': { src: 'images/equipment/burke.webp', credit: "百度百科", sourceUrl: "http://baike.baidu.com/item/%E9%98%BF%E5%88%A9%C2%B7%E4%BC%AF%E5%85%8B%E5%8F%B7%E9%A9%B1%E9%80%90%E8%88%B0/23580851" },
   'type055': { src: 'images/equipment/type055.webp', credit: "科技日报", sourceUrl: "http://www.stdaily.com/web/gdxw/2025-01/12/content_285116.html" },
   'ohio': { src: 'images/equipment/ohio.webp', credit: "百家号", sourceUrl: "http://baijiahao.baidu.com/s?id=1726930331685525851" },
   'virginia': { src: 'images/equipment/virginia.webp', credit: "百度资讯", sourceUrl: "http://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4599712664349096135" },
-  'fujian': { src: 'images/equipment/fujian.webp', credit: "知乎", sourceUrl: "http://www.zhihu.com/question/1917502092400091772/answer/1917686018003435690" },
-  'fokker-dr1': { src: 'images/equipment/fokker-dr1.webp', credit: "知乎", sourceUrl: "http://www.zhihu.com/pin/1711809593431175168?utm_id=0" },
+  'fujian': { src: 'images/equipment/fujian.webp', credit: "知乎", sourceUrl: "http://www.zhihu.com/pin/1867871663544209409" },
+  'fokker-dr1': { src: 'images/equipment/fokker-dr1.webp', credit: "美篇（博物馆复原展品）", sourceUrl: "http://www.meipian.cn/2qbvpye9", kind: 'replica' },
   'spitfire': { src: 'images/equipment/spitfire.webp', credit: "百度百科", sourceUrl: "http://baike.baidu.com/item/%E2%80%9C%E5%96%B7%E7%81%AB%E2%80%9D%E6%88%98%E6%96%97%E6%9C%BA/7233720" },
-  'bf109': { src: 'images/equipment/bf109.webp', credit: "百度资讯", sourceUrl: "http://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4804569818182126736" },
+  'bf109': { src: 'images/equipment/bf109.webp', credit: "知乎专栏（历史资料照片）", sourceUrl: "http://zhuanlan.zhihu.com/p/2062263001206486168" },
   'zero': { src: 'images/equipment/zero.webp', credit: "知乎", sourceUrl: "http://www.zhihu.com/pin/1759183373682397184" },
   'b17': { src: 'images/equipment/b17.webp', credit: "百度资讯", sourceUrl: "https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_3752949807189266010" },
   'b29': { src: 'images/equipment/b29.webp', credit: "知乎专栏", sourceUrl: "http://zhuanlan.zhihu.com/p/1956689963606324775" },
@@ -65,5 +69,5 @@ export const equipmentImages: Record<string, EquipmentImage> = {
   'stinger': { src: 'images/equipment/stinger.webp', credit: "百度资讯", sourceUrl: "http://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_5417742099970456304" },
   'sputnik1': { src: 'images/equipment/sputnik1.webp', credit: "百度百科", sourceUrl: "http://baike.baidu.com/item/%E6%96%AF%E6%99%AE%E7%89%B9%E5%B0%BC%E5%85%8B1%E5%8F%B7/8985070" },
   'littleboy': { src: 'images/equipment/littleboy.webp', credit: "搜狐", sourceUrl: "http://news.sohu.com/a/711082997_100114195" },
-  'gps': { src: 'images/equipment/gps.webp', credit: "百度百科（官方在轨示意图）", sourceUrl: "http://baike.baidu.com/item/%E5%A4%A9%E5%B9%B3%E4%BA%8C%E5%8F%B7B%E5%8D%AB%E6%98%9F/60649020" },
+  'gps': { src: 'images/equipment/gps.webp', credit: "百家号（科普示意图）", sourceUrl: "http://baijiahao.baidu.com/s?id=1779265656319002572&wfr=spider&for=pc", kind: 'diagram' },
 };

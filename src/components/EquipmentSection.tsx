@@ -10,11 +10,38 @@ import {
   type EquipCategory,
   type EquipEra,
   type EquipmentEntry,
+  type EquipmentImage,
+  type EquipmentImageKind,
 } from '../data/equipment';
 import { useBodyLock } from '../lib/hooks';
 import SectionHeader from './SectionHeader';
 
 const PAGE_SIZE = 12;
+
+function imageKindOf(image: EquipmentImage, id: string): EquipmentImageKind {
+  return image.kind ?? (id === 'gps' || id === 'early-warning' ? 'diagram' : 'photo');
+}
+
+function mainImageTag(kind: EquipmentImageKind, id: string) {
+  if (kind === 'diagram') return id === 'gps' ? '在轨示意图（非实拍）' : '公开示意图（非实拍）';
+  if (kind === 'art') return '复原画作（非实拍）';
+  if (kind === 'replica') return '展品 / 重演实拍';
+  return '资料照片';
+}
+
+function fallbackImageLabel(kind: EquipmentImageKind) {
+  if (kind === 'diagram') return '家族参考示意图';
+  if (kind === 'art') return '家族参考画作';
+  if (kind === 'replica') return '家族展品参考图';
+  return '家族实拍参考图';
+}
+
+function mainImageSourceNote(kind: EquipmentImageKind) {
+  if (kind === 'diagram') return '（公开示意图，非实拍照片）';
+  if (kind === 'art') return '（历史画作或艺术复原，非实拍照片）';
+  if (kind === 'replica') return '（复原 / 博物馆展品或重演实拍，非装备本体的历史照片）';
+  return '（公开资料图，版权归原作者或原机构所有）';
+}
 
 const hotSearches = ['坦克', '战斗机', '航母', '导弹', '二战', '冷战', '中国', '美国', '苏联'];
 
@@ -179,14 +206,14 @@ export default function EquipmentSection() {
               到<span className="serif-accent">高超声速</span>。
             </>
           }
-          lede={`这是一部可以检索、筛选与逐条翻阅的装备百科：${equipmentStats.families} 个装备家族、${equipmentStats.variants} 个型号与改型，横跨古代至当代 6 个时代、6 大类别。每个家族包含深度解析、关键参数与战史影响；每个子型号均配图鉴（独立子型号资料图，或经核实的家族实拍参考图）与独立说明，尽可能把人类战争史上的主要武器谱系收进同一部可检索的档案。`}
+          lede={`这是一部可以检索、筛选与逐条翻阅的装备百科：${equipmentStats.families} 个装备家族、${equipmentStats.variants} 个型号与改型，横跨古代至当代 6 个时代、6 大类别。每个家族包含深度解析、关键参数与战史影响；子型号图鉴为每个子型号配独立说明，其中 ${equipmentStats.variantsWithImage} 个型号配有独立资料图，其余 ${equipmentStats.variants - equipmentStats.variantsWithImage} 个在无法可靠核实对应照片时回退到家族主图，并按图片性质明确标注为实拍参考、复原展品、画作或示意图——不拿无法确认型号的图片凑数。`}
           meta={
             <>
               <span>{equipmentStats.families} 个装备家族</span>
               <span className="dot-sep">·</span>
               <span>{equipmentStats.variants} 型号与改型</span>
               <span className="dot-sep">·</span>
-              <span>逐型号真实图鉴</span>
+              <span>子型号图鉴 · 逐条标注图片性质</span>
             </>
           }
         />
@@ -214,7 +241,7 @@ export default function EquipmentSection() {
           </div>
           <div className="eq-stat-note">
             <span className="live-dot" />
-            以 {equipmentStats.families} 个代表性装备家族为纲，覆盖 2500+ 年间 {equipmentStats.variants} 个型号与改型；深度解析 + 逐型号图鉴，但并非穷举人类历史上每一款武器
+            以 {equipmentStats.families} 个代表性装备家族为纲，覆盖 2500+ 年间 {equipmentStats.variants} 个型号与改型；深度解析 + 子型号图鉴（独立图片与家族参考图分别标注），但并非穷举人类历史上每一款武器
           </div>
         </div>
 
@@ -464,11 +491,7 @@ export default function EquipmentSection() {
                 <img src={selected.image.src} alt={selected.imageAlt ?? `${selected.name}（${selected.en}）照片`} />
                 <span className="eq-photo-tag">
                   ARCHIVE IMAGE / {selected.no} ·{' '}
-                  {selected.category === 'strategic' && selected.id === 'gps'
-                    ? '在轨示意图'
-                    : selected.id === 'early-warning'
-                      ? '公开示意图（非实拍）'
-                      : '资料照片'}
+                  {mainImageTag(imageKindOf(selected.image, selected.id), selected.id)}
                 </span>
                 <div className="eq-photo-credit">
                   <span>图片来源：{selected.image.credit} · 仅作科普示意</span>
@@ -567,7 +590,7 @@ export default function EquipmentSection() {
                               <span className="eq-variant-thumb-no">{String(i + 1).padStart(2, '0')}</span>
                               {!vImg && (
                                 <span className="eq-variant-fallback">
-                                  {selected.id === 'gps' || selected.id === 'early-warning' ? '家族参考示意图' : '家族实拍参考图'}
+                                  {fallbackImageLabel(imageKindOf(selected.image, selected.id))}
                                 </span>
                               )}
                             </div>
@@ -577,7 +600,7 @@ export default function EquipmentSection() {
                               <em className="eq-variant-credit">
                                 {vImg?.credit
                                   ? `${vImg.credit} · 子型号资料图`
-                                  : `${selected.image.credit} · ${selected.id === 'gps' || selected.id === 'early-warning' ? '家族参考示意图' : '家族实拍参考图'}`}
+                                  : `${selected.image.credit} · ${fallbackImageLabel(imageKindOf(selected.image, selected.id))}`}
                               </em>
                             </div>
                           </div>
@@ -627,17 +650,12 @@ export default function EquipmentSection() {
                     <div className="eq-source-note">
                       <p>
                         主图来源：{selected.image.credit}
-                        {selected.id === 'gps'
-                          ? '（官方在轨示意图，非实拍照片）'
-                          : selected.id === 'early-warning'
-                            ? '（公开资料示意图，非实拍照片）'
-                            : '（公开资料图，版权归原作者或原机构所有）'}
-                        。
+                        {mainImageSourceNote(imageKindOf(selected.image, selected.id))}。
                         {selected.variants.length > 0 &&
-                          ` 子型号图鉴中 ${selected.variantImages.filter(Boolean).length}/${selected.variants.length} 幅为独立子型号资料图，其余采用经核实的家族主图作为参考，避免使用无法确认型号的图片。`}
+                          ` 子型号图鉴中 ${selected.variantImages.filter(Boolean).length}/${selected.variants.length} 幅为独立子型号资料图；其余在无法可靠核实对应型号照片时，统一回退为家族主图并标注为“${fallbackImageLabel(imageKindOf(selected.image, selected.id))}”，不代表该图就是此子型号的实拍。`}
                       </p>
                       <p>
-                        参数、型号与深度解析为公开资料综合整理，部分现役装备数据为外界估计；仅用于科普，不构成任何作战、采购或投资参考。
+                        参数、型号与深度解析为公开资料综合整理，部分现役装备数据为外界估计；图片经人工逐张复核，仍可能存在同族近似型号或来源标注误差，欢迎指正。仅用于科普，不构成任何作战、采购或投资参考。
                       </p>
                       {selected.image.sourceUrl && (
                         <a href={selected.image.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-link">
